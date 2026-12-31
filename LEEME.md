@@ -58,7 +58,9 @@ La clave *anon* es pública por diseño: lo que protege los datos son las reglas
 4. En la misma página marca **Enforce HTTPS**.
 5. En Supabase ve a **Authentication → URL Configuration** y pon como *Site URL* la dirección de tu web.
 
-En 1–2 minutos la web estará en línea. El panel queda en `https://lakrozoficial-jpg.github.io/latitudmusicgroup/panel.html`.
+En 1–2 minutos la web estará en línea en **https://latitudmg.com** (dominio comprado en Porkbun; el archivo `CNAME` lo conecta). El panel queda en `https://latitudmg.com/panel.html`.
+
+DNS en Porkbun: `ALIAS` en la raíz → `lakrozoficial-jpg.github.io`, `CNAME` en `www` → `lakrozoficial-jpg.github.io` y el `TXT` de verificación de GitHub. No borres el TXT `_github-pages-challenge-…`: impide que otra cuenta use el dominio.
 
 Antes de compartir la web, sigue la lista de **SEGURIDAD.md**.
 
