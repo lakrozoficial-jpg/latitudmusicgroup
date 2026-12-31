@@ -26,7 +26,7 @@ create table if not exists public.solicitudes (
   nombre      text not null check (char_length(nombre) between 2 and 80),
   artista     text check (char_length(artista) <= 80),
   telefono    text not null check (telefono ~ '^[0-9 +()-]{7,25}$'),
-  servicio    text not null check (servicio in ('Producción completa por Lakrozo','Promo Emergente','Servicio adicional','Otro / quiero asesoría')),
+  servicio    text not null check (servicio in ('Producción completa por Lakrozo','Promo Emergente','Servicio adicional','Otro / quiero asesoría','Asesoría / Otros')),
   ciudad      text check (char_length(ciudad) <= 80),
   mensaje     text check (char_length(mensaje) <= 1000),
   fecha       date not null,
@@ -35,6 +35,12 @@ create table if not exists public.solicitudes (
   nota        text check (char_length(nota) <= 500),
   actualizado timestamptz
 );
+
+-- Lista de servicios permitidos (se actualiza aunque la tabla ya exista)
+alter table public.solicitudes drop constraint if exists solicitudes_servicio_check;
+alter table public.solicitudes add constraint solicitudes_servicio_check
+  check (servicio in ('Producción completa por Lakrozo','Promo Emergente','Servicio adicional','Otro / quiero asesoría','Asesoría / Otros'));
+
 alter table public.solicitudes enable row level security;
 
 -- Nunca dos pautas aprobadas en el mismo día y hora
