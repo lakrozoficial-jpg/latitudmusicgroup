@@ -26,6 +26,14 @@
 .card li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .card .btn{margin-top:auto;align-self:flex-start}
 .extra{margin-top:70px}
+.xhead{display:flex;align-items:center;gap:20px}
+.beat{width:74px;height:56px;flex:none;padding:10px;box-sizing:content-box;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.beat rect{transform-box:fill-box;transform-origin:center;animation:eq 1.1s ease-in-out infinite}
+.beat .b0{animation-delay:-.2s}.beat .b1{animation-delay:-.7s}.beat .b2{animation-delay:-.4s}.beat .b3{animation-delay:-.9s}.beat .b4{animation-delay:-.1s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.xhead>div{min-width:0}
+@media(max-width:560px){.xhead{flex-direction:column;align-items:flex-start;gap:14px}.beat{width:56px;height:42px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.beat rect{animation:none;transform:scaleY(.7)}}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
 .chips div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);transition:border-color .3s,transform .3s}
 .chips div:hover{border-color:var(--gold);transform:translateY(-4px)}
@@ -66,7 +74,7 @@
   </div>
 
   <div class="extra">
-    <div class="rv"><span class="kicker">A la carta</span><h2>Servicios adicionales <span class="gold">por Alezio</span></h2></div>
+    <div class="rv xhead"><svg class="beat" viewBox="0 0 74 56" role="img" aria-label="Beat"><defs><linearGradient id="bg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#b8862f"/></linearGradient></defs><g fill="url(#bg-gold)"><rect class="b0" x="6" y="8" width="4" height="40" rx="2"/><rect class="b1" x="13" y="8" width="4" height="40" rx="2"/><rect class="b2" x="20" y="8" width="4" height="40" rx="2"/><rect class="b3" x="27" y="8" width="4" height="40" rx="2"/><rect class="b4" x="34" y="8" width="4" height="40" rx="2"/><rect class="b0" x="41" y="8" width="4" height="40" rx="2"/><rect class="b1" x="48" y="8" width="4" height="40" rx="2"/><rect class="b2" x="55" y="8" width="4" height="40" rx="2"/><rect class="b3" x="62" y="8" width="4" height="40" rx="2"/></g></svg><div><span class="kicker">A la carta</span><h2>Servicios adicionales <span class="gold">por Alezio</span></h2></div></div>
     <div class="chips"><div class="rv d0"><b>01</b>Composición de letra</div><div class="rv d1"><b>02</b>Tema listo con beat</div><div class="rv d2"><b>03</b>Beat de catálogo</div><div class="rv d0"><b>04</b>Beat personalizado</div><div class="rv d1"><b>05</b>Afinación</div><div class="rv d2"><b>06</b>Horas adicionales de grabación</div><div class="rv d0"><b>07</b>Fotografía</div><div class="rv d1"><b>08</b>Filmmaker</div><div class="rv d2"><b>09</b>Producción audiovisual</div></div>
   </div>
 
