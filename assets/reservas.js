@@ -50,7 +50,7 @@ $("slots").addEventListener("click", e => { const b = e.target.closest("[data-h]
 $("prev").addEventListener("click", () => { mes = new Date(mes.getFullYear(), mes.getMonth()-1, 1); render(); cargarOcupados(); });
 $("next").addEventListener("click", () => { mes = new Date(mes.getFullYear(), mes.getMonth()+1, 1); render(); cargarOcupados(); });
 
-const map = {completa:"Producción completa por Lakrozo", emergente:"Promo Emergente por Alezio", adicional:"Servicio adicional por Alezio"};
+const map = {completa:"Producción completa por Lakrozo", emergente:"Promo Emergente por Alezio", adicional:"Asesoría / Otros"};
 if (map[location.hash.slice(1)]) $("svc").value = map[location.hash.slice(1)];
 
 const val = id => $(id).value.trim();
