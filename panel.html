@@ -87,8 +87,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
     <p class="sub">Entra con tu correo y contraseña del equipo.</p>
     <form id="login" class="box">
       <label>Correo<input id="lemail" type="email" autocomplete="username" required></label>
-      <label>Contraseña<input id="lpass" type="password" autocomplete="current-password" required></label>
+      <label>Contraseña<input id="lpass" type="password" autocomplete="current-password"></label>
       <button class="btn" id="lbtn" type="submit">Entrar</button>
+      <button class="btn ghost" id="lmagic" type="button">Enviarme un enlace de acceso al correo</button>
       <p class="err" id="lmsg" aria-live="polite"></p>
     </form>
   </section>

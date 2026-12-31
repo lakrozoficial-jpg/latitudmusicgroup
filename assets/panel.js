@@ -17,11 +17,21 @@ let pautas = [], bloqueos = [], tab = "pendiente", mes = new Date(new Date().get
 
 // ---------- sesión ----------
 $("login").addEventListener("submit", async e => {
-  e.preventDefault(); $("lmsg").textContent = ""; $("lbtn").disabled = true;
+  e.preventDefault(); $("lmsg").textContent = "";
+  if (!$("lpass").value) { $("lmsg").textContent = "Escribe tu contraseña o usa el enlace al correo."; return; }
+  $("lbtn").disabled = true;
   const { error } = await sb.auth.signInWithPassword({ email: $("lemail").value.trim().toLowerCase(), password: $("lpass").value });
   $("lbtn").disabled = false; $("lpass").value = "";
   if (error) { $("lmsg").textContent = "Correo o contraseña incorrectos."; return; }
   entrar();
+});
+$("lmagic").addEventListener("click", async () => {
+  const email = $("lemail").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("lmsg").textContent = "Escribe tu correo del equipo."; return; }
+  $("lmagic").disabled = true;
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+  $("lmagic").disabled = false;
+  $("lmsg").textContent = error ? "No se pudo enviar el enlace. Revisa el correo o espera un minuto." : "Listo: revisa tu correo y abre el enlace para entrar.";
 });
 for (const b of document.querySelectorAll("[data-salir]")) b.addEventListener("click", async () => { await sb.auth.signOut(); show("v-login"); });
 
@@ -167,6 +177,6 @@ $("nueva").addEventListener("submit", async e => {
   e.target.reset(); $("nf").value = ymd(new Date()); tab = "pendiente"; aviso("Pauta agregada como pendiente."); cargar();
 });
 
-sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") show("v-login"); });
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") show("v-login"); if (ev === "SIGNED_IN" && $("v-app").hidden) entrar(); });
 entrar();
 }

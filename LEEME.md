@@ -58,7 +58,7 @@ La clave *anon* es pública por diseño: lo que protege los datos son las reglas
 4. En la misma página marca **Enforce HTTPS**.
 5. En Supabase ve a **Authentication → URL Configuration** y pon como *Site URL* la dirección de tu web.
 
-En 1–2 minutos la web estará en línea. El panel queda en `https://latitudmusicgroup.github.io/panel.html`.
+En 1–2 minutos la web estará en línea. El panel queda en `https://lakrozoficial-jpg.github.io/latitudmusicgroup/panel.html`.
 
 Antes de compartir la web, sigue la lista de **SEGURIDAD.md**.
 
