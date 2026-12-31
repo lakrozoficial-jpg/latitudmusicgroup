@@ -1,5 +1,5 @@
 {
-const WA = (window.LATITUD && window.LATITUD.WHATSAPP) || "586883263"; // WhatsApp en formato internacional, sin + ni espacios
+const WA = (window.LATITUD && window.LATITUD.WHATSAPP) || "584246883262"; // WhatsApp en formato internacional, sin + ni espacios
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // header + menú
