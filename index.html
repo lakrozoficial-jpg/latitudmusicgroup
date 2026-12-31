@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latitud Music Group</title>
+<meta name="description" content="Sitio web de un sello discográfico y productora musical venezolana. Muestra el logo dorado, el roster de artistas con fotos y un llamado a solicitar servicios de estudio. Estilo negro y dorado metálico con ondas animadas, como la web de un sello premium.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center;padding:110px 0 70px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 42%,rgba(217,178,90,.16),transparent 70%)}
+.hero .in{position:relative;z-index:1}
+.hero .logo{width:min(560px,86vw);margin:0 auto;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both,glow 5s ease-in-out 1.4s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(8px)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 28px rgba(246,220,143,.35))}}
+.hero p{margin:26px auto 34px;font-size:clamp(17px,2.2vw,21px);color:var(--mute);max-width:40ch;animation:rise 1.2s .35s both}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:rise 1.2s .55s both}
+.scroll-cue{position:absolute;bottom:26px;left:50%;width:24px;height:40px;border:1px solid var(--line);border-radius:14px;transform:translateX(-50%)}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;background:var(--gold);border-radius:2px;transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{to{transform:translate(-50%,14px);opacity:0}}
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2)}
+.marq div{display:flex;gap:56px;width:max-content;animation:mq 30s linear infinite;font-family:"Josefin Sans",sans-serif;font-size:clamp(20px,3vw,30px);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.marq span:nth-child(odd){color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.stats{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:34px}
+.stats div{border:1px solid var(--line);border-radius:18px;padding:22px 18px;background:var(--card)}
+.stats b{display:block;font-family:"Josefin Sans",sans-serif;font-size:clamp(26px,3.4vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stats div:first-child{grid-column:1/-1}.stats div:first-child b{font-size:clamp(40px,5.5vw,64px)}
+.src{color:var(--mute);font-size:13px;margin:12px 0 0}
+.stats small{color:var(--mute);font-size:14px}
+.pill{display:grid;gap:0}
+.pill>div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pill i{font-style:normal;font-family:"Josefin Sans",sans-serif;font-size:28px;color:var(--gold)}
+.pill h3{font-size:20px;margin-bottom:6px}.pill p{margin:0;color:var(--mute)}
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.ra{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;text-decoration:none;background:var(--card);transition:transform .4s}
+.ra img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.04);transition:filter .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.ra:hover img{filter:none;transform:scale(1.1)}
+.ra::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(5,5,5,.92))}
+.ra div{position:absolute;left:22px;right:22px;bottom:20px;z-index:1}
+.ra h3{font-size:clamp(26px,3vw,36px)}.ra small{color:var(--gold2);font-size:14px}
+.ra .no{position:absolute;top:16px;left:20px;z-index:1;font-family:"Josefin Sans",sans-serif;color:var(--gold2);font-size:15px}
+.hit{padding:40px 0 100px}
+.hitc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:center;padding:36px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(217,178,90,.12),rgba(217,178,90,.02))}
+.hitc img{width:100%;border-radius:10px;box-shadow:0 30px 60px -30px #000}
+.hitc .sub{margin:8px 0 18px}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.big b{font-family:"Josefin Sans",sans-serif;font-size:clamp(44px,7vw,84px);line-height:1;font-variant-numeric:tabular-nums}
+.big span{color:var(--mute)}.big.sm{margin-top:-10px}.big.sm b{font-size:clamp(32px,4.5vw,52px)}
+@media(max-width:760px){.hitc{grid-template-columns:1fr;padding:22px;gap:24px}.hitc img{max-width:260px}}
+.band{text-align:center;background:radial-gradient(70% 120% at 50% 0%,rgba(217,178,90,.16),transparent 70%),var(--bg2);border-top:1px solid var(--line)}
+.band h2{max-width:16ch;margin:0 auto 26px}
+@media(max-width:900px){.about{grid-template-columns:1fr}.roster{grid-template-columns:1fr}.ra{aspect-ratio:4/5}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Latitud Music Group, inicio"><img src="img/mark.png" alt=""><span>LATITUD</span></a>
+  <nav id="nav"><a href="index.html">Inicio</a><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a></nav>
+  <a class="btn" href="contacto.html">Agendar pauta</a>
+  <button class="burger" aria-label="Menú" aria-controls="nav" aria-expanded="false">☰</button>
+</div></header>
+
+<section class="hero">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="in wrap">
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Latitud Music Group</h1>
+    <img class="logo" src="img/logo.png" alt="Latitud Music Group">
+    <p>Música que nace en Venezuela y cruza latitudes. Sello y productora para artistas que van en serio.</p>
+    <div class="cta"><a class="btn" href="contacto.html">Solicitar servicios</a><a class="btn ghost" href="artistas.html">Conocer a los artistas</a></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+<div class="marq" aria-hidden="true"><div><span>Sello discográfico</span><span>Productora</span><span>Desarrollo de artistas</span><span>Venezuela</span><span>R&B</span><span>Urbano</span><span>Pop</span><span>Estudio profesional</span><span>Sello discográfico</span><span>Productora</span><span>Desarrollo de artistas</span><span>Venezuela</span><span>R&B</span><span>Urbano</span><span>Pop</span><span>Estudio profesional</span></div></div>
+
+<section><div class="wrap about">
+  <div class="rv">
+    <span class="kicker">El label</span>
+    <h2>Construimos <span class="gold">carreras</span>, no solo canciones</h2>
+    <p class="sub" style="margin-top:20px">Somos un equipo venezolano que cree en el talento emergente. Cada artista de Latitud tiene un plan: catálogo propio, imagen, contenido en redes y presentaciones en vivo.</p>
+    <div class="stats">
+      <div><b class="gold" data-count="5070787">+5 M</b><small>reproducciones en todas las plataformas: Spotify, YouTube, Apple Music, SoundCloud, Audiomack y más</small></div>
+      <div><b class="gold" data-count="4000000">+4 M</b><small>vistas en TikTok, Shorts y Reels</small></div>
+    </div>
+    <p class="src">Resumen 2026 de Muso.ai de Lakrozo, productor de las canciones del sello.</p>
+  </div>
+  <div class="pill rv d1">
+    <div><i>I</i><div><h3>Catálogo</h3><p>Producimos la música de nuestros artistas en estudio profesional, del beat al máster.</p></div></div>
+    <div><i>II</i><div><h3>Contenido</h3><p>Marketing musical en redes: lyric videos, clips y lanzamientos planificados.</p></div></div>
+    <div><i>III</i><div><h3>En vivo</h3><p>Shows para presentar la música y hacer crecer la comunidad.</p></div></div>
+    <div><i>IV</i><div><h3>Productora</h3><p>Abrimos el estudio a artistas emergentes que quieren sonar profesional.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="rv"><span class="kicker">Roster</span><h2>Nuestros artistas</h2></div>
+  <div class="roster"><a class="ra tilt rv d0" href="artistas.html#deyf"><span class="no">01</span><img src="img/deyf.jpg" alt="Deyf" loading="lazy"><div><h3>Deyf</h3><small>Artista urbano · El de GUA</small></div></a><a class="ra tilt rv d1" href="artistas.html#pablo"><span class="no">02</span><img src="img/pablo.jpg" alt="Pablo Ángel" loading="lazy"><div><h3>Pablo Ángel</h3><small>Cantante y compositor · R&amp;B, pop y urbano</small></div></a><a class="ra tilt rv d2" href="artistas.html#lakrozo"><span class="no">03</span><img src="img/lakrozo.jpg" alt="Lakrozo" loading="lazy"><div><h3>Lakrozo</h3><small>Artista y productor musical</small></div></a></div>
+</div></section>
+
+<section class="hit"><div class="wrap">
+  <div class="hitc rv">
+    <img src="img/cov/bbnojales.jpg" alt="Portada de BB NO JALES BOLA" loading="lazy">
+    <div><span class="kicker">El éxito del sello</span><h2>BB NO JALES BOLA</h2><p class="sub">DEY F con Lakrozo</p>
+      <div class="big"><b class="gold" data-count="1155637">+1,1 M</b><span>reproducciones en Spotify</span></div>
+      <div class="big sm"><b class="gold" data-count="2200000">+2,2 M</b><span>vistas del video oficial en YouTube</span></div>
+      <a class="btn" href="https://open.spotify.com/track/5UvrvpyQz4zwL04yKVdiVe" target="_blank" rel="noopener">Escuchar en Spotify</a></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap rv">
+  <span class="kicker">Productora</span>
+  <h2>¿Listo para grabar tu próximo <span class="gold">tema</span>?</h2>
+  <p class="sub" style="margin:0 auto 30px">Estudio profesional, beat personalizado, mezcla y máster con Lakrozo.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="contacto.html">Solicitar servicios</a><a class="btn ghost" href="produccion.html">Ver servicios</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="img/logo.png" alt="Latitud Music Group"><p class="sub" style="font-size:15px;margin-top:16px">Sello discográfico y productora venezolana.</p></div>
+    <div><h4>Navegación</h4><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a><a href="panel.html" rel="nofollow">Acceso equipo</a></div>
+    <div><h4>Contacto</h4><a href="mailto:Latitudmg@gmail.com">Latitudmg@gmail.com</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp +58 6883263</a></div>
+  </div>
+  <small>© 2026 Latitud Music Group. Todos los derechos reservados.</small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del equipo · Latitud Music Group</title>
+<meta name="description" content="Panel privado del equipo de Latitud Music Group para aprobar o rechazar pautas de estudio.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.pwrap{padding:110px 0 80px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.box h3{font-size:16px;letter-spacing:.14em;margin-bottom:16px}
+.center{max-width:440px;margin:40px auto 0;text-align:center}
+.center h1{font-size:clamp(32px,5vw,44px);margin-bottom:10px}
+.center form{display:grid;gap:14px;text-align:left;margin-top:26px}
+label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--mute)}
+input,select,textarea{font:16px Inter,sans-serif;background:#0a0906;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:11px 13px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.err{color:#ee8a8a;font-size:14px;min-height:1.2em;margin:0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.top h1{font-size:clamp(30px,4.5vw,46px)}
+.top .who-am{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card)}
+.kpis b{display:block;font-family:"Josefin Sans",sans-serif;font-size:36px;line-height:1;color:var(--gold2)}
+.kpis span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;align-items:start}
+.side{display:grid;gap:22px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer}
+.tabs button i{font-style:normal;background:#0a0906;border-radius:6px;padding:2px 8px;color:var(--ink)}
+.tabs button.on{border-color:var(--gold);color:var(--gold2)}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.when{text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 0;align-self:start}
+.when b{display:block;font-family:"Josefin Sans",sans-serif;font-size:28px;line-height:1}
+.when span{font-size:12px;text-transform:uppercase;color:var(--mute)}
+.when em{display:block;font-style:normal;font-size:13px;color:var(--gold2);margin-top:4px}
+.who h3{font-size:18px;letter-spacing:.04em}.who small{color:var(--mute);text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-weight:400;font-size:14px}
+.who p{margin:4px 0 0;color:var(--mute);font-size:14px}.who .n{color:var(--ink)}.who .nota{color:var(--gold2)}
+.who .warn{color:#ee8a8a}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.link{background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;min-height:40px;padding:0 6px;text-decoration:underline}
+.link:hover{color:var(--ink)}.danger:hover{color:#ee8a8a}
+.notabox{display:flex;gap:8px;margin-top:10px}.notabox input{min-height:42px}
+.empty{color:var(--mute);padding:26px 0;text-align:center;list-style:none}
+.calhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhd strong{font-family:"Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.calhd button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.wk,.cdias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.wk span{font-size:11px;color:var(--mute)}
+.cd{min-height:44px;border-radius:6px;background:#0a0906;padding:4px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cd.today{box-shadow:inset 0 0 0 1px var(--gold)}
+.cd.bl{background:repeating-linear-gradient(45deg,#1a1208,#1a1208 4px,#0a0906 4px,#0a0906 8px);color:var(--mute)}
+.cd i{font-style:normal;font-size:11px;border-radius:4px;padding:0 5px;line-height:16px}
+.cd .ap{background:#2f5d33;color:#d8f5d6}.cd .pe{background:#6b4c16;color:#ffe6b0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{font-style:normal;border-radius:4px;padding:0 6px}
+.mini{display:grid;gap:10px}
+.mini .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#blista{list-style:none;margin:12px 0 0;padding:0}
+#blista li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);border-radius:10px;padding:12px 18px;font-size:14px;z-index:30}
+.aviso:empty{display:none}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.mini .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Latitud Music Group, inicio"><img src="img/mark.png" alt=""><span>LATITUD</span></a>
+  <nav id="nav"><a href="index.html">Inicio</a><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a></nav>
+  <a class="btn" href="contacto.html">Agendar pauta</a>
+  <button class="burger" aria-label="Menú" aria-controls="nav" aria-expanded="false">☰</button>
+</div></header>
+<main class="pwrap"><div class="wrap">
+  <section id="v-config" class="center box" hidden><h1>Panel sin configurar</h1><p class="sub">Falta poner los datos de Supabase en el archivo <b>config.js</b>. Sigue los pasos del archivo LEEME.md.</p></section>
+
+  <section id="v-login" class="center" hidden>
+    <span class="kicker">Solo para el equipo</span>
+    <h1>Panel <span class="gold">Latitud</span></h1>
+    <p class="sub">Entra con tu correo y contraseña del equipo.</p>
+    <form id="login" class="box">
+      <label>Correo<input id="lemail" type="email" autocomplete="username" required></label>
+      <label>Contraseña<input id="lpass" type="password" autocomplete="current-password" required></label>
+      <button class="btn" id="lbtn" type="submit">Entrar</button>
+      <p class="err" id="lmsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="v-no" class="center box" hidden><h1>Sin acceso</h1><p class="sub">La cuenta <b id="nomail"></b> no está en la lista del equipo.</p><button class="btn ghost" data-salir type="button">Salir</button></section>
+
+  <section id="v-app" hidden>
+    <div class="top">
+      <div><span class="kicker">Panel privado</span><h1>Pautas <span class="gold">Latitud</span></h1><span class="who-am">Sesión: <b id="quien"></b></span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="recargar" type="button">Actualizar</button><button class="btn sm ghost" data-salir type="button">Salir</button></div>
+    </div>
+    <div class="kpis">
+      <div><b id="k-pend">0</b><span>pendientes por responder</span></div>
+      <div><b id="k-prox">0</b><span>pautas aprobadas por venir</span></div>
+      <div><b id="k-mes">0</b><span>pautas aprobadas este mes</span></div>
+    </div>
+    <div class="grid">
+      <div class="box">
+        <div class="tabs"><button data-tab="pendiente" type="button">Pendientes <i>0</i></button><button data-tab="aprobada" type="button">Aprobadas <i>0</i></button><button data-tab="rechazada" type="button">No aprobadas <i>0</i></button></div>
+        <div id="lista"></div>
+      </div>
+      <div class="side">
+        <div class="box">
+          <h3>Calendario</h3>
+          <div class="calhd"><button id="cprev" type="button" aria-label="Mes anterior">‹</button><strong id="cmes"></strong><button id="cnext" type="button" aria-label="Mes siguiente">›</button></div>
+          <div class="wk"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+          <div class="cdias" id="cdias"></div>
+          <div class="legend"><span><i class="ap" style="background:#2f5d33;color:#d8f5d6">n</i> aprobadas</span><span><i style="background:#6b4c16;color:#ffe6b0">n</i> pendientes</span><span>rayado = día bloqueado</span></div>
+        </div>
+        <div class="box">
+          <h3>Bloquear horario</h3>
+          <form id="bloquear" class="mini">
+            <div class="two"><label>Fecha<input id="bf" type="date" required></label><label>Hora<select id="bh"></select></label></div>
+            <label>Motivo (opcional)<input id="bm" maxlength="120"></label>
+            <button class="btn sm" type="submit">Bloquear</button>
+          </form>
+          <ul id="blista"></ul>
+        </div>
+        <div class="box">
+          <h3>Agregar pauta</h3>
+          <form id="nueva" class="mini">
+            <div class="two"><label>Nombre<input id="nn" maxlength="80" required></label><label>Nombre artístico<input id="na" maxlength="80"></label></div>
+            <label>WhatsApp del cliente<input id="nt" type="tel" maxlength="25" placeholder="+58 412 1234567" required></label>
+            <label>Servicio<select id="ns"><option>Producción completa por Lakrozo</option><option>Promo Emergente</option><option>Servicio adicional</option><option>Otro / quiero asesoría</option></select></label>
+            <div class="two"><label>Fecha<input id="nf" type="date" required></label><label>Hora<select id="nh"></select></label></div>
+            <label>Notas<input id="nm" maxlength="1000"></label>
+            <button class="btn sm" type="submit">Guardar como pendiente</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</div></main>
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="img/logo.png" alt="Latitud Music Group"><p class="sub" style="font-size:15px;margin-top:16px">Sello discográfico y productora venezolana.</p></div>
+    <div><h4>Navegación</h4><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a><a href="panel.html" rel="nofollow">Acceso equipo</a></div>
+    <div><h4>Contacto</h4><a href="mailto:Latitudmg@gmail.com">Latitudmg@gmail.com</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp +58 6883263</a></div>
+  </div>
+  <small>© 2026 Latitud Music Group. Todos los derechos reservados.</small>
+</div></footer>
+<script src="assets/app.js"></script>
+<script src="vendor/supabase-2.121.0.js"></script>
+<script src="config.js"></script>
+<script src="assets/panel.js"></script>
+</body>
+</html>

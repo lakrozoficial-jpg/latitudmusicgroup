@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producción · Latitud Music Group</title>
+<meta name="description" content="Página de servicios de producción musical de un estudio venezolano: producción completa, promo para artistas emergentes y servicios adicionales como beats, afinación, fotografía y video. Estilo negro y dorado con tarjetas animadas y botones para pedir cada servicio.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<link rel="icon" href="img/mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{position:relative;border-radius:28px;padding:38px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:transform .4s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(246,220,143,.14),transparent 60%);pointer-events:none}
+.card.main{border-color:rgba(246,220,143,.55)}
+.card .tag{align-self:flex-start;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:7px 12px;border-radius:3px;background:var(--metal);color:#120d03;margin-bottom:22px}
+.card .tag.o{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.card h2{font-size:clamp(30px,4vw,44px)}
+.card .note{color:var(--mute);margin:12px 0 24px}
+.card ul{list-style:none;margin:0 0 30px;padding:0}
+.card li{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.card li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.card .btn{margin-top:auto;align-self:flex-start}
+.extra{margin-top:70px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.chips div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);transition:border-color .3s,transform .3s}
+.chips div:hover{border-color:var(--gold);transform:translateY(-4px)}
+.chips b{display:block;font-family:"Josefin Sans",sans-serif;color:var(--gold);font-size:14px;margin-bottom:6px}
+.policy{margin-top:50px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:30px 34px;border-radius:24px;background:linear-gradient(120deg,rgba(217,178,90,.18),rgba(217,178,90,.04));border:1px solid var(--line)}
+.policy h3{font-size:22px}.policy p{margin:6px 0 0;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.steps div{padding:24px 0;border-top:2px solid var(--gold)}
+.steps b{font-family:"Josefin Sans",sans-serif;font-size:34px;display:block;line-height:1;margin-bottom:10px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.svc{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Latitud Music Group, inicio"><img src="img/mark.png" alt=""><span>LATITUD</span></a>
+  <nav id="nav"><a href="index.html">Inicio</a><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a></nav>
+  <a class="btn" href="contacto.html">Agendar pauta</a>
+  <button class="burger" aria-label="Menú" aria-controls="nav" aria-expanded="false">☰</button>
+</div></header>
+<section class="phero"><div class="wrap"><span class="kicker rv">Productora</span><h1 class="rv d1">Produc<span class="gold">ción</span></h1><p class="sub rv d2">Estudio profesional con equipo de gama alta. Tu tema, del beat al máster, con Lakrozo y su productor exclusivo.</p></div></section>
+<section><div class="wrap">
+  <div class="svc">
+    <div class="card main tilt rv">
+      <span class="tag">Cupos limitados</span>
+      <h2>Producción completa <span class="gold">por Lakrozo</span></h2>
+      <p class="note">Incluye el crédito de Lakrozo como productor en tu tema.</p>
+      <ul><li>Grabación de voces (2 horas)</li><li>Vocal coach</li><li>Beat personalizado</li><li>Mezcla y máster</li></ul>
+      <a class="btn" href="contacto.html#completa">Solicitar este servicio</a>
+    </div>
+    <div class="card tilt rv d1">
+      <span class="tag o">Promo Emergente</span>
+      <h2>Promo <span class="gold">Emergente</span></h2>
+      <p class="note">Con el productor exclusivo de Lakrozo, pensado para artistas que están empezando.</p>
+      <ul><li>Grabación de voces (2 horas)</li><li>Beat personalizado</li><li>Mezcla y máster</li></ul>
+      <a class="btn" href="contacto.html#emergente">Solicitar este servicio</a>
+    </div>
+  </div>
+
+  <div class="extra">
+    <div class="rv"><span class="kicker">A la carta</span><h2>Servicios adicionales</h2></div>
+    <div class="chips"><div class="rv d0"><b>01</b>Composición de letra</div><div class="rv d1"><b>02</b>Tema listo con beat</div><div class="rv d2"><b>03</b>Beat de catálogo</div><div class="rv d0"><b>04</b>Beat personalizado</div><div class="rv d1"><b>05</b>Afinación</div><div class="rv d2"><b>06</b>Horas adicionales de grabación</div><div class="rv d0"><b>07</b>Fotografía</div><div class="rv d1"><b>08</b>Filmmaker</div><div class="rv d2"><b>09</b>Producción audiovisual</div></div>
+  </div>
+
+  <div class="extra">
+    <div class="rv"><span class="kicker">Cómo funciona</span><h2>Agenda tu pauta</h2></div>
+    <div class="steps">
+      <div class="rv"><b class="gold">01</b><p>Llena el formulario de solicitud.</p></div>
+      <div class="rv d1"><b class="gold">02</b><p>Te escribimos por WhatsApp con precio y fechas.</p></div>
+      <div class="rv d2"><b class="gold">03</b><p>Reservas con el 50% del pago por adelantado.</p></div>
+      <div class="rv d3"><b class="gold">04</b><p>Entras al estudio y sales con tu tema.</p></div>
+    </div>
+  </div>
+
+  <div class="policy rv">
+    <div><h3>Para agendar tu pauta</h3><p>Se requiere el 50% del pago por adelantado.</p></div>
+    <a class="btn" href="contacto.html#adicional">Solicitar servicios</a>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <div class="grid">
+    <div><img src="img/logo.png" alt="Latitud Music Group"><p class="sub" style="font-size:15px;margin-top:16px">Sello discográfico y productora venezolana.</p></div>
+    <div><h4>Navegación</h4><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a><a href="panel.html" rel="nofollow">Acceso equipo</a></div>
+    <div><h4>Contacto</h4><a href="mailto:Latitudmg@gmail.com">Latitudmg@gmail.com</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp +58 6883263</a></div>
+  </div>
+  <small>© 2026 Latitud Music Group. Todos los derechos reservados.</small>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
