@@ -80,7 +80,7 @@ if (cv) {
 const f = document.getElementById("f");
 if (f) {
   const $ = id => document.getElementById(id);
-  const map = {completa:"Producción completa por Lakrozo", emergente:"Promo Emergente", adicional:"Servicio adicional"};
+  const map = {completa:"Producción completa por Lakrozo", emergente:"Promo Emergente por Alezio", adicional:"Servicio adicional"};
   const q = map[location.hash.slice(1)];
   if (q) $("svc").value = q;
   const build = () => {
