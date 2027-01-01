@@ -26,7 +26,7 @@ create table if not exists public.solicitudes (
   nombre      text not null check (char_length(nombre) between 2 and 80),
   artista     text check (char_length(artista) <= 80),
   telefono    text not null check (telefono ~ '^[0-9 +()-]{7,25}$'),
-  servicio    text not null check (servicio in ('Producción completa por Lakrozo','Promo Emergente','Servicio adicional','Otro / quiero asesoría','Asesoría / Otros','Promo Emergente por Alezio','Servicio adicional por Alezio')),
+  servicio    text not null check (servicio in ('Producción completa por Lakrozo','Promo Emergente','Servicio adicional','Otro / quiero asesoría','Asesoría / Otros','Promo Emergente por Alezio','Servicio adicional por Alezio','Promo Emergente por Chris Bratt')),
   ciudad      text check (char_length(ciudad) <= 80),
   mensaje     text check (char_length(mensaje) <= 1000),
   fecha       date not null,
@@ -39,7 +39,7 @@ create table if not exists public.solicitudes (
 -- Lista de servicios permitidos (se actualiza aunque la tabla ya exista)
 alter table public.solicitudes drop constraint if exists solicitudes_servicio_check;
 alter table public.solicitudes add constraint solicitudes_servicio_check
-  check (servicio in ('Producción completa por Lakrozo','Promo Emergente','Servicio adicional','Otro / quiero asesoría','Asesoría / Otros','Promo Emergente por Alezio','Servicio adicional por Alezio'));
+  check (servicio in ('Producción completa por Lakrozo','Promo Emergente','Servicio adicional','Otro / quiero asesoría','Asesoría / Otros','Promo Emergente por Alezio','Servicio adicional por Alezio','Promo Emergente por Chris Bratt'));
 
 alter table public.solicitudes enable row level security;
 
@@ -102,6 +102,29 @@ grant select, insert, delete on public.bloqueos to authenticated;
 drop policy if exists "equipo_bloqueos" on public.bloqueos;
 create policy "equipo_bloqueos" on public.bloqueos for all to authenticated
   using (public.es_equipo()) with check (public.es_equipo());
+
+-- Un solo estudio para todos los productores: no se puede pedir ni aprobar un horario
+-- que ya esté ocupado por otra pauta o bloqueado por el equipo.
+create or replace function public.cuidar_estudio()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if tg_op = 'UPDATE' then
+    if new.estado <> 'aprobada' or (old.estado = 'aprobada' and old.fecha = new.fecha and old.hora = new.hora) then
+      return new;
+    end if;
+  end if;
+  if exists (select 1 from public.bloqueos b where b.fecha = new.fecha and (b.hora is null or b.hora = new.hora)) then
+    raise exception 'Ese horario está bloqueado en el estudio.';
+  end if;
+  if exists (select 1 from public.solicitudes s where s.fecha = new.fecha and s.hora = new.hora and s.estado = 'aprobada' and s.id <> new.id) then
+    raise exception 'Ese horario ya está ocupado en el estudio.';
+  end if;
+  return new;
+end $$;
+revoke all on function public.cuidar_estudio() from public;
+drop trigger if exists cuidar_estudio on public.solicitudes;
+create trigger cuidar_estudio before insert or update on public.solicitudes
+  for each row execute function public.cuidar_estudio();
 
 -- 4) Lo único que la web pública puede leer: qué horarios están ocupados.
 --    No devuelve nombres, teléfonos ni mensajes.

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=11">
 <style>
 .pwrap{padding:120px 0 90px}
 .box{background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:24px}
@@ -74,6 +74,43 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 @media(max-width:980px){.grid{grid-template-columns:1fr}}
 @media(max-width:560px){.kpis{grid-template-columns:1fr}.mini .two{grid-template-columns:1fr}}
 
+/* productores: un color para cada uno */
+.p-lak{--p:#d6ae57}.p-ale{--p:#7cc0dd}.p-bra{--p:#c9a0ea}.p-otr{--p:#b9b2a3}
+.pt{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13px;color:var(--p)}
+.pt::before,.leyp span::before,.prods button[class]:not([class=""])::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--p)}
+.ojo{color:#ffd48a!important}
+.agenda{margin-bottom:22px}
+.ahd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+.ahd h3{margin-bottom:4px}.ahd p{color:var(--mute);font-size:14px}
+.ahd .calhd{margin:0;gap:12px}.ahd .calhd button,.grid .calhd button{width:44px;height:44px}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sem button{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 2px;border:0;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.sem button:active{transform:scale(.96)}
+.sem small{font-size:12px;color:var(--mute)}.sem b{font:600 20px/1 var(--display)}
+.sem .hoy b{color:var(--gold-hi)}
+.sem button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--gold)}
+.mk{display:grid;grid-template-columns:repeat(3,7px);gap:3px;margin-top:4px}
+.mk i{height:7px;border-radius:2px;background:var(--p,rgba(244,239,228,.13))}.mk .blq{background:#6b3030}
+.sem em{position:absolute;top:-5px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffd48a;color:#2a1c00;font:600 12px/20px var(--body);text-align:center}
+.agenda h4{font-size:18px;letter-spacing:-.015em;margin:20px 0 10px}
+.dia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hr{display:flex;gap:14px;padding:14px;border-radius:12px;min-height:76px;font-size:14px;line-height:1.4;background:color-mix(in srgb,var(--p,#888) 16%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--p,#888) 55%,transparent)}
+.hr>b{font:600 18px/1.3 var(--display);font-variant-numeric:tabular-nums}
+.hr span{min-width:0;overflow-wrap:anywhere}.hr strong{display:block;color:var(--p);font-weight:600}.hr small{display:block;font-size:13px;margin-top:4px}
+.hr.libre{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}.hr.libre strong{color:#9fd49a}
+.hr.blq{background:repeating-linear-gradient(45deg,#1a1208,#1a1208 5px,var(--bg) 5px,var(--bg) 10px);box-shadow:inset 0 0 0 1px var(--line)}.hr.blq strong{color:#ee9a8a}
+.leyp{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13px;color:var(--mute)}
+.leyp span{display:inline-flex;align-items:center;gap:7px}
+.prods{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.prods button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font:500 13.5px var(--body);cursor:pointer}
+.prods button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-top:12px}
+.cd[data-f]{cursor:pointer}
+@media(max-width:720px){
+  .box{padding:18px}.sem{gap:4px}.sem button{padding:8px 0;border-radius:10px}.sem b{font-size:17px}.mk{grid-template-columns:repeat(3,6px);gap:2px}.mk i{height:6px}
+  .dia{grid-template-columns:1fr}.hr{min-height:0}.mover{grid-template-columns:1fr}.acts{grid-column:1/-1}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}.kpis div{padding:12px}.kpis b{font-size:28px}
+}
+
 .center h1{letter-spacing:-.035em}
 .box h3{font-size:20px}
 </style>
@@ -113,8 +150,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
       <div><b id="k-prox">0</b><span>pautas aprobadas por venir</span></div>
       <div><b id="k-mes">0</b><span>pautas aprobadas este mes</span></div>
     </div>
+    <div class="box agenda">
+      <div class="ahd"><div><h3>Agenda del estudio</h3><p>Un solo estudio: cada hora es para un productor.</p></div>
+        <div class="calhd"><button id="sprev" type="button" aria-label="Semana anterior">‹</button><strong id="srango"></strong><button id="snext" type="button" aria-label="Semana siguiente">›</button></div></div>
+      <div class="sem" id="sem"></div>
+      <h4 id="dtit"></h4>
+      <div class="dia" id="dia"></div>
+      <div class="leyp"><span class="p-lak">Lakrozo</span><span class="p-ale">Alezio</span><span class="p-bra">Chris Bratt</span><span class="p-otr">Asesoría / Otros</span></div>
+    </div>
     <div class="grid">
       <div class="box">
+        <div class="prods" id="prods" role="group" aria-label="Filtrar por productor"></div>
         <div class="tabs"><button data-tab="pendiente" type="button">Pendientes <i>0</i></button><button data-tab="aprobada" type="button">Aprobadas <i>0</i></button><button data-tab="rechazada" type="button">No aprobadas <i>0</i></button></div>
         <div id="lista"></div>
       </div>
@@ -140,7 +186,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
           <form id="nueva" class="mini">
             <div class="two"><label>Nombre<input id="nn" maxlength="80" required></label><label>Nombre artístico<input id="na" maxlength="80"></label></div>
             <label>WhatsApp del cliente<input id="nt" type="tel" maxlength="25" placeholder="+58 412 1234567" required></label>
-            <label>Servicio<select id="ns"><option>Producción completa por Lakrozo</option><option>Promo Emergente por Alezio</option><option>Asesoría / Otros</option></select></label>
+            <label>Servicio<select id="ns"><option>Producción completa por Lakrozo</option><option>Promo Emergente por Alezio</option><option>Promo Emergente por Chris Bratt</option><option>Asesoría / Otros</option></select></label>
             <div class="two"><label>Fecha<input id="nf" type="date" required></label><label>Hora<select id="nh"></select></label></div>
             <label>Notas<input id="nm" maxlength="1000"></label>
             <button class="btn sm" type="submit">Guardar como pendiente</button>
@@ -160,9 +206,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
   </div>
   <div class="bottom"><span>© 2027 Latitud Music Group. Todos los derechos reservados.</span><span>Hecho en Venezuela</span></div>
 </div></footer>
-<script src="assets/app.js?v=10"></script>
-<script src="vendor/supabase-2.121.0.js?v=10"></script>
-<script src="config.js?v=10"></script>
-<script src="assets/panel.js?v=10"></script>
+<script src="assets/app.js?v=11"></script>
+<script src="vendor/supabase-2.121.0.js?v=11"></script>
+<script src="config.js?v=11"></script>
+<script src="assets/panel.js?v=11"></script>
 </body>
 </html>

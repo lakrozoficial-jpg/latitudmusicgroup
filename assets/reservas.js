@@ -50,7 +50,7 @@ $("slots").addEventListener("click", e => { const b = e.target.closest("[data-h]
 $("prev").addEventListener("click", () => { mes = new Date(mes.getFullYear(), mes.getMonth()-1, 1); render(); cargarOcupados(); });
 $("next").addEventListener("click", () => { mes = new Date(mes.getFullYear(), mes.getMonth()+1, 1); render(); cargarOcupados(); });
 
-const map = {completa:"Producción completa por Lakrozo", emergente:"Promo Emergente por Alezio", adicional:"Asesoría / Otros"};
+const map = {completa:"Producción completa por Lakrozo", emergente:"Promo Emergente por Alezio", bratt:"Promo Emergente por Chris Bratt", adicional:"Asesoría / Otros"};
 if (map[location.hash.slice(1)]) $("svc").value = map[location.hash.slice(1)];
 
 const val = id => $(id).value.trim();
@@ -77,7 +77,7 @@ $("fp").addEventListener("submit", async e => {
     ciudad: val("ciu") || null, mensaje: val("msg") || null, fecha: sel, hora
   });
   $("enviar").disabled = false; $("enviar").textContent = "Enviar solicitud";
-  if (error) { $("falta").textContent = (error.message && /Demasiadas|Muchas/.test(error.message)) ? error.message : "No se pudo enviar. Prueba de nuevo o escríbenos por WhatsApp."; return; }
+  if (error) { $("falta").textContent = (error.message && /Demasiadas|Muchas|Ese horario/.test(error.message)) ? error.message : "No se pudo enviar. Prueba de nuevo o escríbenos por WhatsApp."; if (/Ese horario/.test(error.message || "")) { hora = null; cargarOcupados(); } return; }
   $("fp").hidden = true; $("estado").hidden = false;
   $("estado-txt").textContent = `${largo(sel).replace(/^./, c => c.toUpperCase())} a las ${hora}. El equipo de Latitud la revisará y te escribirá por WhatsApp para decirte si fue aprobada o no. Para confirmarla se pide el 50% por adelantado.`;
 });
