@@ -55,7 +55,7 @@ async function cargar() {
 }
 setInterval(() => { if (!$("v-app").hidden && document.visibilityState === "visible") cargar(); }, 60000);
 $("recargar").addEventListener("click", cargar);
-function aviso(t) { $("aviso").textContent = t; clearTimeout(aviso.t); aviso.t = setTimeout(() => $("aviso").textContent = "", 5000); }
+function aviso(t) { const el = $("aviso"); el.textContent = t; el.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove("on"), 5000); }
 
 // ---------- vista ----------
 function render() {

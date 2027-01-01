@@ -4,93 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agendar pauta · Latitud Music Group</title>
-<meta name="description" content="Página para agendar una pauta de estudio en un sello y productora musical venezolana: el cliente elige día y hora en un calendario, llena sus datos y envía la solicitud, que el equipo aprueba o rechaza. Estilo negro y dorado metálico.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="description" content="Agenda tu pauta de estudio con Latitud Music Group: elige día y hora en el calendario y envía tu solicitud. Te confirmamos por WhatsApp.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://open.spotify.com https://www.instagram.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-
+<meta name="theme-color" content="#0b0a08">
 <link rel="icon" href="img/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=10">
 <style>
-.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
-.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
-.box h3{font-size:18px;letter-spacing:.14em;margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.box h3 b{display:grid;place-items:center;width:30px;height:30px;border-radius:3px;background:var(--metal);color:#120d03;font-size:14px;letter-spacing:0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.box{background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:clamp(22px,2.6vw,32px)}
+.box h2{font-size:26px;letter-spacing:-.025em;margin-bottom:20px}
 .calhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.calhd strong{font-family:"Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:18px;font-weight:600}
-.calhd button{width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:border-color .2s}
-.calhd button:hover{border-color:var(--gold)}.calhd button:disabled{opacity:.3;pointer-events:none}
+.calhd strong{font:600 18px/1 var(--display);letter-spacing:-.01em;text-transform:capitalize;font-variant-numeric:tabular-nums}
+.calhd button{width:44px;height:44px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line2);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:box-shadow 150ms ease,transform 160ms var(--ease-out)}
+.calhd button:active{transform:scale(.94)}.calhd button:disabled{opacity:.3;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.calhd button:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
 .wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
-.wk span{font-size:12px;color:var(--mute);padding:6px 0}
-.days button{aspect-ratio:1;min-height:40px;border-radius:4px;border:1px solid transparent;background:#0a0906;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.days button:hover{border-color:var(--gold);transform:translateY(-2px)}
-.days button.today{box-shadow:inset 0 -2px 0 var(--gold)}
-.days button.on{background:var(--metal);color:#120d03;font-weight:700}
-.days button:disabled{opacity:.22;pointer-events:none;text-decoration:line-through}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
-.slots button{display:grid;gap:2px;padding:12px 6px;border-radius:4px;border:1px solid var(--line);background:#0a0906;color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}
+.wk span{font-size:12.5px;color:var(--mute);padding:6px 0}
+.days button{aspect-ratio:1;min-height:40px;border-radius:10px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px transparent;color:var(--ink);font:500 15px var(--body);font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow 120ms ease,transform 120ms var(--ease-out)}
+.days button:active{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){.days button:hover{box-shadow:inset 0 0 0 1px var(--gold)}}
+.days button.on{background:var(--gold);color:var(--on-gold);font-weight:600}
+.days button:disabled{opacity:.25;pointer-events:none;text-decoration:line-through}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;padding-top:22px;box-shadow:0 -1px 0 var(--line)}
+.slots button{display:grid;gap:2px;padding:12px 6px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line2);background:var(--bg);color:var(--ink);font:600 16px var(--body);font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow 120ms ease,transform 120ms var(--ease-out)}
+.slots button:active{transform:scale(.96)}
 .slots button small{font-weight:400;font-size:12px;color:var(--mute)}
-.slots button:hover{border-color:var(--gold)}
-.slots button.on{background:var(--metal);color:#120d03;border-color:transparent}.slots button.on small{color:#3b2a08}
+@media(hover:hover) and (pointer:fine){.slots button:hover{box-shadow:inset 0 0 0 1px var(--gold)}}
+.slots button.on{background:var(--gold);color:var(--on-gold);box-shadow:none}.slots button.on small{color:rgba(23,18,10,.7)}
 .slots button:disabled{opacity:.3;pointer-events:none}
-.hint{grid-column:1/-1;color:var(--mute);font-size:14px;margin:0}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:13px;color:var(--mute)}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:#0a0906;border:1px solid var(--line)}
-.legend .l2::before{background:var(--metal);border:0}.legend .l3::before{opacity:.3}
+.hint{grid-column:1/-1;color:var(--mute);font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2)}
+.legend .l2::before{background:var(--gold);box-shadow:none}.legend .l3::before{opacity:.3}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:grid;gap:8px;font-size:14px;font-weight:500;color:var(--mute)}
 label.full{grid-column:1/-1}
-input,select,textarea{font:16px Inter,sans-serif;background:#0a0906;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:13px 15px;min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,178,90,.15)}
-textarea{min-height:100px;resize:vertical}
-.resumen{grid-column:1/-1;padding:14px 16px;border-radius:4px;border-left:3px solid var(--gold);background:rgba(217,178,90,.08);font-size:15px}
-.resumen b{color:var(--gold2);font-weight:600}
-details{grid-column:1/-1;font-size:14px;color:var(--mute)}
-summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:13px;padding:6px 0}
-.preview{margin-top:8px;background:#0a0906;border:1px dashed var(--line);border-radius:4px;padding:14px;white-space:pre-wrap}
+input,select,textarea{font:16px var(--body);background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;min-height:50px;width:100%;transition:border-color 150ms ease,box-shadow 150ms ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,174,87,.16)}
+textarea{min-height:110px;resize:vertical}
+::placeholder{color:rgba(168,159,140,.7)}
+.resumen{grid-column:1/-1;padding:14px 16px;border-radius:10px;background:rgba(214,174,87,.1);font-size:15px}
+.resumen b{color:var(--gold-hi);font-weight:600}
 form .btn{grid-column:1/-1;min-height:56px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.walink{grid-column:1/-1;text-align:center;font-size:14px;color:var(--gold2)}.estado .btn{margin-top:14px}
-.falta{grid-column:1/-1;margin:-6px 0 0;color:var(--mute);font-size:13px;text-align:center;min-height:1em}
-.estado{margin-top:22px;padding:22px 24px;border-radius:10px;border:1px solid var(--gold);background:rgba(217,178,90,.07);display:flex;gap:16px;align-items:flex-start}
-.estado i{font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none;animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-.estado h4{margin:0 0 4px;font-size:16px}.estado p{margin:0;color:var(--mute);font-size:15px}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
-.flow div{padding:18px 0 0;border-top:1px solid var(--line);position:relative}
-.flow div::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--gold);transition:width 1.2s .3s}
-.flow div.in::before{width:100%}
-.flow b{display:block;font-family:"Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:15px;margin-bottom:6px}
-.flow b.ok{color:#9fd49a}.flow b.no{color:#ee8a8a}
-.flow p{margin:0;color:var(--mute);font-size:14px}
-.info{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.info a{flex:1 1 220px;display:flex;flex-direction:column;gap:2px;padding:18px 20px;border:1px solid var(--line);border-radius:6px;text-decoration:none;background:var(--card);transition:border-color .2s}
-.info a:hover{border-color:var(--gold)}
-.info small{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.walink{grid-column:1/-1;text-align:center;font-size:14.5px;color:var(--ink)}
+.falta{grid-column:1/-1;color:var(--mute);font-size:13.5px;text-align:center;min-height:1em}
+.legal{grid-column:1/-1;color:var(--mute);font-size:13px;text-align:center}
+.estado{margin-top:4px;padding:22px 24px;border-radius:12px;background:rgba(214,174,87,.1);box-shadow:inset 0 0 0 1px rgba(214,174,87,.4);display:flex;gap:16px;align-items:flex-start;animation:pop 300ms var(--ease-out) both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.estado i{font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none;animation:blink 1.6s var(--ease-in-out) infinite alternate}
+@keyframes blink{to{opacity:.3}}
+.estado h4{font-size:18px;letter-spacing:-.015em;margin-bottom:6px}.estado p{color:var(--mute);font-size:15px}.estado .btn{margin-top:16px}
+@media(prefers-reduced-motion:reduce){.estado{animation-name:fadein}@keyframes fadein{from{opacity:0}}}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:clamp(48px,6vw,72px)}
+.flow div{padding-top:20px;box-shadow:0 -1px 0 var(--line2)}
+.flow h3{font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.flow .ok{color:#9fd49a}.flow .no{color:#ee9a8a}
+.flow p{color:var(--mute);font-size:15px}
 @media(max-width:960px){.cgrid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){form{grid-template-columns:1fr}.box{padding:20px}.days{gap:4px}}
+@media(max-width:600px){form{grid-template-columns:1fr}.days{gap:4px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Latitud Music Group, inicio"><img src="img/mark.png" alt=""><span>LATITUD</span></a>
-  <nav id="nav"><a href="index.html">Inicio</a><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a></nav>
-  <a class="btn" href="contacto.html">Agendar pauta</a>
-  <button class="burger" aria-label="Menú" aria-controls="nav" aria-expanded="false">☰</button>
+<header class="hd"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="Latitud Music Group, inicio"><img src="img/mark.png" alt="" width="62" height="26"><span>LATITUD</span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="artistas.html">Artistas</a><a href="lanzamientos.html">Lanzamientos</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a></nav>
+  <a class="btn sm" href="contacto.html">Agendar pauta</a>
+  <button class="burger" type="button" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
 </div></header>
-<section class="phero"><div class="wrap"><span class="kicker rv">Agendar</span><h1 class="rv d1">Agenda tu <span class="gold">pauta</span></h1><p class="sub rv d2">Elige día y hora, cuéntanos de tu proyecto y envía la solicitud. Cada pauta la revisa y aprueba el equipo de Latitud: te confirmamos por WhatsApp si fue aprobada o no.</p></div></section>
-<section style="padding-top:60px"><div class="wrap">
+<main>
+<section class="phead"><div class="wrap"><h1>Agenda tu pauta</h1><p class="lead">Elige día y hora, cuéntanos de tu proyecto y envía la solicitud. El equipo la revisa y te confirma por WhatsApp si fue aprobada.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
   <div class="cgrid">
-    <div class="box rv">
-      <h3><b>1</b>Elige día y hora</h3>
+    <div class="box">
+      <h2>Día y hora</h2>
       <div class="calhd"><button type="button" id="prev" aria-label="Mes anterior">‹</button><strong id="mes"></strong><button type="button" id="next" aria-label="Mes siguiente">›</button></div>
       <div class="wk"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
       <div class="days" id="dias"></div>
       <div class="slots" id="slots"></div>
       <div class="legend"><span>Disponible</span><span class="l2">Tu elección</span><span class="l3">Ocupado o pasado</span></div>
     </div>
-    <div class="box rv d1">
-      <h3><b>2</b>Tus datos</h3>
+    <div class="box">
+      <h2>Tus datos</h2>
       <form id="fp" novalidate>
         <div class="resumen" id="resumen" aria-live="polite"></div>
         <label>Tu nombre<input id="nom" autocomplete="name" maxlength="80" required></label>
@@ -108,35 +107,32 @@ form .btn{grid-column:1/-1;min-height:56px}
         <label class="hp" aria-hidden="true">No llenes este campo<input id="sitio" tabindex="-1" autocomplete="off"></label>
         <button class="btn" id="enviar" type="submit">Enviar solicitud</button>
         <p class="falta" id="falta" aria-live="polite"></p>
+        <p class="legal">Al enviar la solicitud aceptas los <a href="terms.html" lang="en">Terms of Service</a> y la <a href="privacy.html" lang="en">Privacy Policy</a>.</p>
         <a class="walink" id="wa" href="#" target="_blank" rel="noopener">¿Prefieres escribirnos? Envía la solicitud por WhatsApp</a>
       </form>
       <div class="estado" id="estado" hidden><i></i><div><h4>¡Solicitud recibida! Queda pendiente de aprobación</h4><p id="estado-txt"></p><button class="btn sm ghost" id="otra" type="button">Hacer otra solicitud</button></div></div>
     </div>
   </div>
-
   <div class="flow">
-    <div class="rv"><b>Solicitas</b><p>Eliges fecha, hora y servicio, y envías la solicitud.</p></div>
-    <div class="rv d1"><b>Revisamos</b><p>El equipo de Latitud revisa la disponibilidad.</p></div>
-    <div class="rv d2"><b class="ok">Aprobada</b><p>Te avisamos y confirmas con el 50% por adelantado.</p></div>
-    <div class="rv d3"><b class="no">No aprobada</b><p>Te avisamos y buscamos otra fecha juntos.</p></div>
-  </div>
-
-  <div class="info rv">
-    <a href="mailto:Latitudmg@gmail.com"><small>Correo</small>Latitudmg@gmail.com</a>
-    <a data-wa href="#" target="_blank" rel="noopener"><small>WhatsApp</small>+58 424 6883262</a>
+    <div><h3>Solicitas</h3><p>Eliges fecha, hora y servicio, y envías la solicitud.</p></div>
+    <div><h3>Revisamos</h3><p>El equipo revisa la disponibilidad del estudio.</p></div>
+    <div><h3 class="ok">Aprobada</h3><p>Te avisamos y confirmas con el 50% por adelantado.</p></div>
+    <div><h3 class="no">No aprobada</h3><p>Te avisamos y buscamos otra fecha juntos.</p></div>
   </div>
 </div></section>
-<footer><div class="wrap">
+</main>
+<footer class="ft"><div class="wrap">
   <div class="grid">
-    <div><img src="img/logo.png" alt="Latitud Music Group"><p class="sub" style="font-size:15px;margin-top:16px">Sello discográfico y productora venezolana.</p></div>
-    <div><h4>Navegación</h4><a href="artistas.html">Artistas</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a><a href="panel.html" rel="nofollow">Acceso equipo</a></div>
-    <div><h4>Contacto</h4><a href="mailto:Latitudmg@gmail.com">Latitudmg@gmail.com</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp +58 424 6883262</a></div>
+    <div><img class="logo" src="img/logo.png" alt="Latitud Music Group" width="190" height="108"><p class="tag">Sello discográfico y productora venezolana.</p></div>
+    <div><h4>Sello</h4><a href="artistas.html">Artistas</a><a href="lanzamientos.html">Lanzamientos</a><a href="produccion.html">Producción</a><a href="contacto.html">Agendar pauta</a></div>
+    <div><h4>Contacto</h4><a href="mailto:Latitudmg@gmail.com">Latitudmg@gmail.com</a><a data-wa href="https://wa.me/584246883262" target="_blank" rel="noopener">WhatsApp +58 424 6883262</a><a href="panel.html" rel="nofollow">Acceso equipo</a></div>
+    <div><h4>Legal</h4><a href="terms.html" hreflang="en" lang="en">Terms of Service</a><a href="privacy.html" hreflang="en" lang="en">Privacy Policy</a><a href="cookies.html" hreflang="en" lang="en">Cookie Policy</a></div>
   </div>
-  <small>© 2026 Latitud Music Group. Todos los derechos reservados.</small>
+  <div class="bottom"><span>© 2027 Latitud Music Group. Todos los derechos reservados.</span><span>Hecho en Venezuela</span></div>
 </div></footer>
-<script src="assets/app.js?v=7"></script>
-<script src="vendor/supabase-2.121.0.js?v=7"></script>
-<script src="config.js?v=7"></script>
-<script src="assets/reservas.js?v=7"></script>
+<script src="assets/app.js?v=10"></script>
+<script src="vendor/supabase-2.121.0.js?v=10"></script>
+<script src="config.js?v=10"></script>
+<script src="assets/reservas.js?v=10"></script>
 </body>
 </html>
